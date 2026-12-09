@@ -35,4 +35,4 @@ GitHub Push → Jenkins Build → SonarQube Code Scan → Docker Build → Live 
 
 ## 👤 Author
 
-**Haseeb Asghar**: Robotics & AI student | Data Analyst | Learning DevOps
+**Haseeb Asghar**: Informatin & Engineering Technology student | Data Analyst | Learning DevOps
