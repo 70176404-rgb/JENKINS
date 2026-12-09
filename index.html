@@ -1,1 +1,82 @@
-<h1>Hello from Haseeb's CI/CD Pipeline!</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hollow Creek, 1985</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #1a0b2e 0%, #05030a 70%);
+      color: #e8e6f0; font-family: 'Courier New', monospace;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; box-sizing: border-box;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem); margin: 0; letter-spacing: 6px;
+      color: #7df9ff; text-shadow: 0 0 10px #7df9ff, 0 0 30px #2bd4ff;
+      animation: flicker 4s infinite;
+    }
+    @keyframes flicker {
+      0%, 92%, 100% { opacity: 1; }
+      93% { opacity: 0.3; } 95% { opacity: 1; } 97% { opacity: 0.5; }
+    }
+    .year { color: #ff9f43; letter-spacing: 10px; margin: 10px 0 30px; }
+    .radio {
+      border: 1px solid #7df9ff55; padding: 15px 25px; border-radius: 8px;
+      background: #0b0716; margin-bottom: 30px; min-width: 280px;
+    }
+    .radio span { color: #7df9ff; }
+    .cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; max-width: 900px; }
+    .card {
+      background: #120b22; border: 1px solid #ff9f4355; border-radius: 10px;
+      padding: 20px; width: 240px; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 0 20px #ff9f4366; }
+    .card h3 { color: #ff9f43; margin-top: 0; }
+    footer { margin-top: 40px; font-size: 0.85rem; color: #8a84a3; }
+  </style>
+</head>
+<body>
+  <h1>HOLLOW CREEK</h1>
+  <div class="year">EST. 1985</div>
+
+  <div class="radio">📻 Tuning: <span id="signal">Searching for signal...</span></div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>The Missing Signal</h3>
+      <p>Every night at 3:33 AM, the town radio picks up a voice no one can explain.</p>
+    </div>
+    <div class="card">
+      <h3>The Old Mill</h3>
+      <p>Abandoned since '79. The lights still flicker on when it rains.</p>
+    </div>
+    <div class="card">
+      <h3>The Bike Club</h3>
+      <p>Four friends, one walkie-talkie each, and a map nobody else believes in.</p>
+    </div>
+  </div>
+
+  <footer>🚀 Deployed by Haseeb using GitHub → Jenkins → SonarQube → Docker on AWS</footer>
+
+  <script>
+    const msgs = [
+      "Searching for signal...",
+      "88.5 FM ... static ...",
+      "Is anyone out there?",
+      "Signal lost near the Old Mill",
+      "Meet at the treehouse. 9 PM."
+    ];
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % msgs.length;
+      document.getElementById("signal").textContent = msgs[i];
+    }, 2500);
+  </script>
+</body>
+</html>
