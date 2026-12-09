@@ -3,80 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hollow Creek, 1985</title>
+  <title>ECLIPSE PROTOCOL</title>
   <style>
-    body {
-      margin: 0; min-height: 100vh;
-      background: radial-gradient(circle at 50% 20%, #1a0b2e 0%, #05030a 70%);
-      color: #e8e6f0; font-family: 'Courier New', monospace;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 20px; box-sizing: border-box;
-    }
-    body::after {
-      content: ""; position: fixed; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);
-    }
-    h1 {
-      font-size: clamp(2.5rem, 8vw, 5rem); margin: 0; letter-spacing: 6px;
-      color: #7df9ff; text-shadow: 0 0 10px #7df9ff, 0 0 30px #2bd4ff;
-      animation: flicker 4s infinite;
-    }
-    @keyframes flicker {
-      0%, 92%, 100% { opacity: 1; }
-      93% { opacity: 0.3; } 95% { opacity: 1; } 97% { opacity: 0.5; }
-    }
-    .year { color: #ff9f43; letter-spacing: 10px; margin: 10px 0 30px; }
-    .radio {
-      border: 1px solid #7df9ff55; padding: 15px 25px; border-radius: 8px;
-      background: #0b0716; margin-bottom: 30px; min-width: 280px;
-    }
-    .radio span { color: #7df9ff; }
-    .cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; max-width: 900px; }
-    .card {
-      background: #120b22; border: 1px solid #ff9f4355; border-radius: 10px;
-      padding: 20px; width: 240px; transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 0 20px #ff9f4366; }
-    .card h3 { color: #ff9f43; margin-top: 0; }
-    footer { margin-top: 40px; font-size: 0.85rem; color: #8a84a3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #050505; color: #e6e6e6; font-family: 'Segoe UI', Arial, sans-serif; overflow-x: hidden; }
+
+    #gate { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 10; transition: opacity 1.2s; }
+    #gate.hide { opacity: 0; pointer-events: none; }
+    #gate p { color: #777; letter-spacing: 5px; margin-bottom: 26px; font-size: .85rem; }
+    button { background: none; border: 1px solid #ff3b1f; color: #ff3b1f; padding: 14px 38px;
+             font-size: 1rem; letter-spacing: 5px; cursor: pointer; transition: .3s; }
+    button:hover { background: #ff3b1f; color: #000; box-shadow: 0 0 30px #ff3b1f; }
+    #sound { position: fixed; top: 20px; right: 20px; z-index: 5; padding: 8px 14px; font-size: .75rem; }
+
+    section { min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; text-align: center; padding: 90px 20px; position: relative; }
+    .hero { background: radial-gradient(circle at 50% 40%, #2a0a05 0%, #050505 60%); }
+    .eclipse { width: 220px; height: 220px; border-radius: 50%; background: #000; margin-bottom: 50px;
+               box-shadow: 0 0 60px 20px #ff3b1f, 0 0 140px 60px #ff3b1f55; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 90px 30px #ff6a1f, 0 0 220px 90px #ff3b1f44; } }
+    h1 { font-size: clamp(2.4rem, 9vw, 6rem); letter-spacing: 10px; font-weight: 900;
+         background: linear-gradient(180deg, #fff, #ff3b1f); -webkit-background-clip: text;
+         background-clip: text; color: transparent; }
+    .tag { margin-top: 14px; letter-spacing: 7px; color: #ff8a5c; }
+    .count { display: flex; gap: 26px; margin-top: 44px; flex-wrap: wrap; justify-content: center; }
+    .count div { min-width: 80px; }
+    .count b { display: block; font-size: 2.6rem; color: #fff; }
+    .count span { font-size: .7rem; letter-spacing: 3px; color: #888; }
+    .hint { position: absolute; bottom: 30px; color: #666; letter-spacing: 4px; font-size: .75rem; animation: bob 2s infinite; }
+    @keyframes bob { 50% { transform: translateY(8px); } }
+
+    h2 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: 7px; color: #ff3b1f; margin-bottom: 26px; }
+    .text { max-width: 700px; line-height: 1.9; color: #bbb; font-size: 1.1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+            max-width: 1000px; width: 100%; margin-top: 30px; }
+    .card { border: 1px solid #ff3b1f33; background: #0d0d0d; padding: 32px 22px; border-radius: 6px; transition: .4s; }
+    .card:hover { transform: translateY(-8px); border-color: #ff3b1f; box-shadow: 0 0 30px #ff3b1f44; }
+    .card h3 { color: #fff; letter-spacing: 3px; margin-bottom: 12px; }
+    .card p { color: #999; font-size: .95rem; line-height: 1.6; }
+    .timeline { max-width: 600px; text-align: left; border-left: 2px solid #ff3b1f; padding-left: 30px; }
+    .timeline div { margin-bottom: 36px; }
+    .timeline b { color: #ff8a5c; letter-spacing: 3px; display: block; margin-bottom: 6px; }
+    .timeline p { color: #aaa; }
+
+    .reveal { opacity: 0; transform: translateY(60px); transition: 1.1s; }
+    .reveal.show { opacity: 1; transform: none; }
+    footer { padding: 40px; text-align: center; color: #555; font-size: .8rem; letter-spacing: 2px; }
   </style>
 </head>
 <body>
-  <h1>HOLLOW CREEK</h1>
-  <div class="year">EST. 1985</div>
 
-  <div class="radio">📻 Tuning: <span id="signal">Searching for signal...</span></div>
-
-  <div class="cards">
-    <div class="card">
-      <h3>The Missing Signal</h3>
-      <p>Every night at 3:33 AM, the town radio picks up a voice no one can explain.</p>
-    </div>
-    <div class="card">
-      <h3>The Old Mill</h3>
-      <p>Abandoned since '79. The lights still flicker on when it rains.</p>
-    </div>
-    <div class="card">
-      <h3>The Bike Club</h3>
-      <p>Four friends, one walkie-talkie each, and a map nobody else believes in.</p>
-    </div>
+  <div id="gate">
+    <p>HEADPHONES RECOMMENDED</p>
+    <button id="enter">ENTER</button>
   </div>
+  <button id="sound">🔊 SOUND ON</button>
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="eclipse"></div>
+    <h1>ECLIPSE PROTOCOL</h1>
+    <p class="tag">THE LAST DAY OF THE SUN</p>
+    <div class="count">
+      <div><b id="d">00</b><span>DAYS</span></div>
+      <div><b id="h">00</b><span>HOURS</span></div>
+      <div><b id="m">00</b><span>MINUTES</span></div>
+      <div><b id="s">00</b><span>SECONDS</span></div>
+    </div>
+    <p class="hint">SCROLL ↓</p>
+  </section>
+
+  <!-- 2. THE THREAT -->
+  <section>
+    <div class="reveal">
+      <h2>THE THREAT</h2>
+      <p class="text">A dark star has stopped in front of the sun. Every clock on Earth has started counting down
+        to the same moment, and no one knows who started it. When it reaches zero, the light goes out forever.</p>
+    </div>
+  </section>
+
+  <!-- 3. THE GUARDIANS -->
+  <section>
+    <div class="reveal" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+      <h2>THE GUARDIANS</h2>
+      <div class="grid">
+        <div class="card"><h3>THE ARCHIVIST</h3><p>Remembers every timeline that ever ended, and how each one could have been saved.</p></div>
+        <div class="card"><h3>NOVA WARDEN</h3><p>Carries the last fragment of sunlight inside an iron lantern.</p></div>
+        <div class="card"><h3>THE TWIN BLADES</h3><p>Two sisters who fight as one, born on the night the stars went quiet.</p></div>
+        <div class="card"><h3>ECHO</h3><p>A voice in the static that warns them 10 seconds before every attack.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TIMELINE -->
+  <section>
+    <div class="reveal">
+      <h2>COUNTDOWN LOG</h2>
+      <div class="timeline">
+        <div><b>DAY −30</b><p>A signal is detected behind the sun. Every satellite goes silent.</p></div>
+        <div><b>DAY −7</b><p>The sky turns red at noon. Cities lose power one by one.</p></div>
+        <div><b>DAY −1</b><p>The Guardians gather for the first and only time.</p></div>
+        <div><b>DAY 0</b><p>The eclipse begins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FINAL -->
+  <section class="hero">
+    <div class="reveal">
+      <h2>WILL YOU STAND?</h2>
+      <p class="text" style="margin-bottom:34px;">When the light goes out, only the brave remain.</p>
+      <button onclick="window.scrollTo({top:0})">RETURN TO THE LIGHT</button>
+    </div>
+  </section>
 
   <footer>🚀 Deployed by Haseeb using GitHub → Jenkins → SonarQube → Docker on AWS</footer>
 
   <script>
-    const msgs = [
-      "Searching for signal...",
-      "88.5 FM ... static ...",
-      "Is anyone out there?",
-      "Signal lost near the Old Mill",
-      "Meet at the treehouse. 9 PM."
-    ];
-    let i = 0;
-    setInterval(() => {
-      i = (i + 1) % msgs.length;
-      document.getElementById("signal").textContent = msgs[i];
-    }, 2500);
+    // ---------- Countdown ----------
+    const target = new Date("2027-06-21T00:00:00").getTime();
+    function tick() {
+      let diff = Math.max(0, target - Date.now());
+      const pad = n => String(n).padStart(2, "0");
+      d.textContent = pad(Math.floor(diff / 86400000));
+      h.textContent = pad(Math.floor(diff / 3600000) % 24);
+      m.textContent = pad(Math.floor(diff / 60000) % 60);
+      s.textContent = pad(Math.floor(diff / 1000) % 60);
+    }
+    tick(); setInterval(tick, 1000);
+
+    // ---------- Fade-in on scroll ----------
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+    }, { threshold: 0.2 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // ---------- Background sound (made in the browser, no file needed) ----------
+    let ctx, master, soundOn = false;
+
+    function startAudio() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = 0.35;
+      master.connect(ctx.destination);
+
+      // Deep drone
+      [55, 55.4, 82.4].forEach(freq => {
+        const osc = ctx.createOscillator();
+        osc.type = "sawtooth";
+        osc.frequency.value = freq;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 280;
+        const gain = ctx.createGain();
+        gain.gain.value = 0.08;
+        osc.connect(filter); filter.connect(gain); gain.connect(master);
+        osc.start();
+      });
+
+      // Low rumble
+      const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer; noise.loop = true;
+      const nf = ctx.createBiquadFilter();
+      nf.type = "lowpass"; nf.frequency.value = 120;
+      const ng = ctx.createGain(); ng.gain.value = 0.15;
+      noise.connect(nf); nf.connect(ng); ng.connect(master);
+      noise.start();
+
+      // Heartbeat boom every 2 seconds (matches the eclipse pulse)
+      setInterval(boom, 2000);
+      soundOn = true;
+    }
+
+    function boom() {
+      if (!soundOn) return;
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.setValueAtTime(80, t);
+      osc.frequency.exponentialRampToValueAtTime(30, t + 0.5);
+      gain.gain.setValueAtTime(0.6, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      osc.connect(gain); gain.connect(master);
+      osc.start(t); osc.stop(t + 0.6);
+    }
+
+    document.getElementById("enter").onclick = () => {
+      document.getElementById("gate").classList.add("hide");
+      startAudio();
+    };
+
+    const soundBtn = document.getElementById("sound");
+    soundBtn.onclick = () => {
+      if (!ctx) return;
+      if (soundOn) { ctx.suspend(); soundOn = false; soundBtn.textContent = "🔇 SOUND OFF"; }
+      else { ctx.resume(); soundOn = true; soundBtn.textContent = "🔊 SOUND ON"; }
+    };
   </script>
 </body>
 </html>
